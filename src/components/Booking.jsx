@@ -1,31 +1,21 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import { config as C } from "../data/data";
+import { Link, useNavigate } from "react-router-dom";
 import Icon from "./Icon";
 
-/* ---------- eZee booking-engine redirect with date carry-over ---------- */
+/* ---------- booking date helpers ---------- */
 const pad = n => String(n).padStart(2, "0");
 const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 
-function bookingUrl(ci, co, adults) {
-  const b = C.booking, u = new URL(b.url);
-  if (ci) u.searchParams.set(b.checkInParam, ci);
-  if (co) u.searchParams.set(b.checkOutParam, co);
-  if (adults) u.searchParams.set(b.adultsParam, adults);
-  return u.toString();
-}
-
 const BookingCtx = createContext(null);
 
-/* Every "Book Now" button calls book(): it uses the dates from whichever booking
-   form is currently on the page, or opens the bare booking engine if there is none. */
+/* Every "Book Now" action navigates to the contact page. */
 export function BookingProvider({ children }) {
+  const navigate = useNavigate();
   const getter = useRef(null);
   const book = useCallback(() => {
-    const v = getter.current?.();
-    window.open(bookingUrl(v?.ci, v?.co, v?.adults), "_blank", "noopener");
-  }, []);
+    navigate("/contact");
+  }, [navigate]);
   const register = useCallback(fn => {
     getter.current = fn;
     return () => { if (getter.current === fn) getter.current = null; };
@@ -40,6 +30,7 @@ export function BookLink({ children, ...props }) {
 
 /* ---------- form state shared by the booking bar and the room "Reserve" box ---------- */
 export function useBookingForm() {
+  const navigate = useNavigate();
   const { register } = useContext(BookingCtx);
   const today = useMemo(() => new Date(), []);
   const [ci, setCi] = useState(() => iso(addDays(today, 1)));
@@ -103,7 +94,7 @@ export function useBookingForm() {
       return;
     }
     setError("");
-    window.open(bookingUrl(ci, co, String(n)), "_blank", "noopener");
+    navigate("/contact");
   };
 
   return {
@@ -195,7 +186,7 @@ export function ReserveForm() {
       <GuestField id="rad" f={f} />
       <p className="booking-error" style={{ textAlign: "left" }}>{f.error}</p>
       <button className="btn" type="submit">Check Availability <Icon name="arrow" /></button>
-      <p className="fine"><span className="nights">{f.nights > 0 ? `${f.nights} night${f.nights > 1 ? "s" : ""}` : ""}</span> · Secure booking via our reservation partner</p>
+      <p className="fine"><span className="nights">{f.nights > 0 ? `${f.nights} night${f.nights > 1 ? "s" : ""}` : ""}</span> · Enquire directly with our reservations team</p>
     </form>
   );
 }

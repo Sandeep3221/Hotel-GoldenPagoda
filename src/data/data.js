@@ -1,7 +1,6 @@
 /* =========================================================
    Hotel Golden Pagoda — site content & configuration
-   Edit this file to update rooms, places, contact details
-   and the eZee booking engine link.
+   Edit this file to update rooms, places and contact details.
    ========================================================= */
 
 
@@ -16,14 +15,6 @@ export const config = {
   email: "goldenpagoda@rediffmail.com",
   address: "M.G. Marg, Gangtok, Sikkim 737101, India",
   mapQuery: "Hotel Golden Pagoda, MG Marg, Gangtok, Sikkim",
-  /* eZee PMS booking engine — replace with the hotel's live URL.
-     Parameter names are set here so dates carry over to eZee. */
-  booking: {
-    url: "https://live.ipms247.com/booking/book-rooms-hotelgoldenpagoda",
-    checkInParam: "arrival",
-    checkOutParam: "departure",
-    adultsParam: "adults"
-  },
   socials: { instagram: "#", facebook: "#", tripadvisor: "#", google: "#" }
 };
 
@@ -829,7 +820,7 @@ export const faq = [
   { q: "Can foreign nationals visit Nathu La or Gurudongmar?", a: "Nathu La and Gurudongmar Lake are currently open to Indian nationals only. Foreign nationals can visit Tsomgo Lake, Yumthang and several other areas with the appropriate permits through a registered agent." },
   { q: "Is there altitude sickness risk?", a: "Gangtok sits at about 1,650 m and is comfortable for most people. Places like Nathu La (4,310 m) and Gurudongmar (5,430 m) are very high — ascend gradually, stay hydrated, avoid alcohol and consult a doctor if you have heart or respiratory conditions." },
   { q: "What are the check-in and check-out times?", a: "Standard check-in is from 2:00 pm and check-out is until 11:00 am. Early check-in or late check-out is subject to availability — just ask at the front desk." },
-  { q: "How do I book and pay?", a: "Click any 'Book Now' button to go to our secure online booking engine with your dates pre-filled. Rates, availability and payment are handled there. You can also call or WhatsApp our reservations team." }
+  { q: "How do I book and pay?", a: "Click any 'Book Now' button to visit our contact page and send an enquiry. You can also call, email or WhatsApp our reservations team directly for rates and availability." }
 ];
 
 /* ---- Live page: monitored locations & road board ---- */
