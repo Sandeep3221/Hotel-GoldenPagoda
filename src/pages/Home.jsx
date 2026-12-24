@@ -9,17 +9,20 @@ import { LocationSection } from "../components/LocationMap";
 import { BookingBar, BookLink } from "../components/Booking";
 import { RoomSlider, DistrictCards } from "../components/Cards";
 import { config as C, imageSet } from "../data/data";
-import usePageMeta from "../hooks/usePageMeta";
+import usePageMeta, { SITE } from "../hooks/usePageMeta";
 
 const OG_IMAGE = "/hotel/facade/IMG_6882-1920.webp";
+
+const DESCRIPTION = "Heritage hotel right on M.G. Marg, Gangtok, Sikkim. Comfortable rooms, rooftop restaurant & bar, all-day dining and free Wi-Fi.";
 
 const JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Hotel",
-  name: "Hotel Golden Pagoda",
-  description: "Boutique hotel located on M.G. Marg in the heart of Gangtok, Sikkim.",
-  url: "https://www.hotelgoldenpagoda.com/",
-  image: "https://www.hotelgoldenpagoda.com/hotel/facade/IMG_6882-1920.webp",
+  name: C.name,
+  description: DESCRIPTION,
+  url: `${SITE}/`,
+  logo: `${SITE}/logo.webp`,
+  image: `${SITE}${OG_IMAGE}`,
   telephone: C.phone,
   email: C.email,
   address: { "@type": "PostalAddress", streetAddress: "M.G. Marg", addressLocality: "Gangtok", addressRegion: "Sikkim", postalCode: "737101", addressCountry: "IN" },
@@ -40,7 +43,7 @@ const WHY_MG_MARG = [
 export default function Home() {
   usePageMeta({
     title: "Hotel Golden Pagoda | Hotel on MG Marg, Gangtok, Sikkim",
-    description: "Hotel Golden Pagoda — a boutique hotel right on M.G. Marg, Gangtok. Comfortable rooms, rooftop restaurant & bar, all-day dining and free Wi-Fi. Book direct for the best rates.",
+    description: DESCRIPTION,
     keywords: "hotel on MG Marg Gangtok, hotel near MG Marg, hotel in Gangtok, Sikkim hotel, Golden Pagoda Gangtok",
     path: "/", og: OG, jsonLd: JSON_LD,
   });

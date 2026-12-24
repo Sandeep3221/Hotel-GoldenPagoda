@@ -4,7 +4,7 @@ import PageHero from "../components/PageHero";
 import Carousel from "../components/Carousel";
 import Icon from "../components/Icon";
 import { BookingBar, BookLink } from "../components/Booking";
-import usePageMeta from "../hooks/usePageMeta";
+import usePageMeta, { SITE } from "../hooks/usePageMeta";
 
 function RoomShowcase({ r, i }) {
   return (
@@ -52,7 +52,7 @@ export default function Rooms() {
         "@type": "ListItem",
         position: idx + 1,
         name: rm.name,
-        url: `https://www.hotelgoldenpagoda.com/rooms/${rm.slug}`,
+        url: `${SITE}/rooms/${rm.slug}`,
       })),
     },
   });

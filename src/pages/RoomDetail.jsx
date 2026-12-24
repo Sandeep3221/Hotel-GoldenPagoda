@@ -6,7 +6,7 @@ import Carousel from "../components/Carousel";
 import Icon from "../components/Icon";
 import { ReserveForm } from "../components/Booking";
 import { RoomCards } from "../components/Cards";
-import usePageMeta from "../hooks/usePageMeta";
+import usePageMeta, { SITE } from "../hooks/usePageMeta";
 
 export default function RoomDetail() {
   const { slug } = useParams();
@@ -28,7 +28,7 @@ function Room({ r }) {
       "@type": "HotelRoom",
       name: r.name,
       description: r.long,
-      url: `https://www.hotelgoldenpagoda.com/rooms/${r.slug}`,
+      url: `${SITE}/rooms/${r.slug}`,
       bed: { "@type": "BedDetails", typeOfBed: r.bed },
       amenityFeature: r.amenities.map(a => ({
         "@type": "LocationFeatureSpecification",

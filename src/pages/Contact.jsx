@@ -4,7 +4,7 @@ import { config as C } from "../data/data";
 import PageHero from "../components/PageHero";
 import Icon, { ArrowFlat } from "../components/Icon";
 import { useToast } from "../components/Toast";
-import usePageMeta from "../hooks/usePageMeta";
+import usePageMeta, { SITE } from "../hooks/usePageMeta";
 
 const MAP_SRC = "https://maps.google.com/maps?q=Hotel%20Golden%20Pagoda%2C%20MG%20Marg%2C%20Gangtok%2C%20Sikkim&z=16&output=embed";
 
@@ -108,10 +108,12 @@ export default function Contact() {
       "@context": "https://schema.org",
       "@type": "ContactPage",
       name: "Contact Hotel Golden Pagoda",
-      url: "https://www.hotelgoldenpagoda.com/contact",
+      url: `${SITE}/contact`,
       mainEntity: {
         "@type": "Hotel",
         name: C.name,
+        url: `${SITE}/`,
+        logo: `${SITE}/logo.webp`,
         telephone: C.phone,
         email: C.email,
         address: { "@type": "PostalAddress", streetAddress: "M.G. Marg", addressLocality: "Gangtok", addressRegion: "Sikkim", postalCode: "737101", addressCountry: "IN" },

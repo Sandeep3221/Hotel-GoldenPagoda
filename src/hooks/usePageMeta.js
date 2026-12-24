@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const SITE = "https://www.hotelgoldenpagoda.com";
+export const SITE = "https://www.hotelgoldenpagoda.co.in";
 const DEFAULT_OG_IMAGE = `${SITE}/hotel/facade/IMG_6882-1920.webp`;
 
 const absUrl = url => {
@@ -37,7 +37,9 @@ export default function usePageMeta({
     const ogDesc = og?.description || description;
     const ogImage = absUrl(og?.image);
 
-    document.querySelectorAll('meta[name="description"]').forEach(n => n.remove());
+    document.querySelectorAll(
+      'meta[name="description"], meta[name="robots"], meta[name="keywords"], link[rel="canonical"], meta[property^="og:"], meta[name^="twitter:"], script[type="application/ld+json"][data-seo-static]'
+    ).forEach(n => n.remove());
     add("meta", { name: "description", content: description });
     add("meta", { name: "robots", content: robots });
     add("link", { rel: "canonical", href: canonicalUrl });

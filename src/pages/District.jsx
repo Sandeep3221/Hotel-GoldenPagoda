@@ -6,7 +6,7 @@ import SectionNav from "../components/SectionNav";
 import Icon, { ArrowFlat } from "../components/Icon";
 import { BookLink } from "../components/Booking";
 import catIcon from "../components/catIcon";
-import usePageMeta from "../hooks/usePageMeta";
+import usePageMeta, { SITE } from "../hooks/usePageMeta";
 
 export default function District() {
   const { slug } = useParams();
@@ -41,7 +41,7 @@ function DistrictPage({ d }) {
       "@type": "TouristDestination",
       name: `${d.name} District, Sikkim`,
       description: d.intro,
-      url: `https://www.hotelgoldenpagoda.com/explore/${d.slug}`,
+      url: `${SITE}/explore/${d.slug}`,
     },
   });
 
